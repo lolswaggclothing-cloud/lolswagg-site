@@ -1,0 +1,40 @@
+LOLSWAGG - site prêt pour Cloudflare Pages (Direct Upload)
+
+Structure :
+  index.html            page d'accueil
+  css/style.css         styles (inchangés)
+  js/app.js             panier, fenêtres pop-up, commande WhatsApp et suivi Meta Pixel
+  images/logo/          logo et logos de paiement
+  images/produits/      photos des vêtements
+  images/fonds/         motifs et fonds
+
+Suivi Meta Pixel :
+  - PageView est conservé dans index.html.
+  - AddToCart est envoyé une seule fois après l'ajout effectif au panier.
+  - Paramètres envoyés : content_ids, content_name, content_type=product,
+    value et currency=XOF.
+  - Les liens et actions WhatsApp n'envoient pas AddToCart.
+  - Les huit fiches produits utilisent le même mécanisme de validation.
+
+Important :
+  Si l'événement « Subscribed » continue d'apparaître dans Meta Events Manager,
+  vérifier et supprimer/désactiver toute règle automatique créée dans l'outil
+  de configuration des événements Meta pour les boutons « Valider ».
+  Le code source de ce site ne contient aucun appel à l'événement Subscribed.
+
+Mise en ligne :
+  Cloudflare > Workers & Pages > votre projet > Create a new deployment >
+  importer le ZIP (ou le contenu de ce dossier).
+
+Thème urban streetwear :
+  - css/style.css          thème actif (noir, blanc, orange, jaune, police Anton + Barlow Condensed)
+  - css/style-classique.css  ancien style conservé, non utilisé (pour revenir en arrière : copier son contenu dans style.css)
+  - Les motifs ethniques restent en touche discrète (bandeau d'entête et texture de fond en gris).
+  - index.html : seuls changements = police Anton ajoutée et couleur de la barre du navigateur. Pixel Meta et js/app.js inchangés.
+
+Style boutique minimaliste (version actuelle) :
+  - css/style.css            style actif (clair, lisible, mode sombre automatique, motifs ethniques en détails)
+  - css/style-classique.css, css/style-streetwear.css   anciens styles conservés, non utilisés
+  - js/app-v1.js             ancienne version du panier conservée, non utilisée
+  - js/app.js                aperçu du modèle (taille, modèle précédent/suivant), panier animé (tiroir), paiements,
+                             commande WhatsApp inchangée, Pixel Meta (PageView, ViewContent, AddToCart, InitiateCheckout, Contact)

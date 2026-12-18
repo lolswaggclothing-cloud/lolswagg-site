@@ -1,0 +1,56 @@
+/* LOLSWAGG - thème urban streetwear (l'ancien style est conservé dans css/style-classique.css) */
+:root{--motif:url(../images/fonds/motif.jpg);--fond:#0b0b0b;--texte:#f2f0eb;--carte:#151515;--bord:#f2f0eb;--accent:#ff5a1f;--jaune:#ffe600;--titre:"Anton","Impact","Arial Narrow",sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--fond:#e7e4dd;--texte:#0b0b0b;--carte:#fff;--bord:#0b0b0b;color-scheme:light}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--fond);color:var(--texte);font:500 20px/1.35 "Barlow Condensed",system-ui,sans-serif;padding-bottom:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--motif) 0 0/360px;filter:grayscale(1);opacity:.07}
+h1,h2,h3{margin:0;font-family:var(--titre);font-weight:400;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+h2{display:inline-block;font-size:clamp(1.9rem,6vw,2.8rem);margin:0 0 22px;background:var(--accent);color:#000;padding:4px 16px;transform:rotate(-1.5deg)}
+h3{font-size:1.05rem}
+.top{position:relative;overflow:hidden;background:#000;color:#fff;text-align:center;padding:100px 18px 40px;border-bottom:4px solid var(--accent)}
+.top::before{content:"";position:absolute;inset:0 0 auto;height:64px;background:var(--motif) center/220px;filter:grayscale(1) contrast(1.4);opacity:.35}
+.top .logo{display:block;width:min(100%,720px);margin:auto;mix-blend-mode:screen;animation:ecrire 1.8s ease-out both,vedette 2.6s 1.8s ease-in-out infinite}
+@keyframes ecrire{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes vedette{0%,55%,100%{transform:none;filter:none}65%{transform:scale(1.1) rotate(-2deg);filter:sepia(1) saturate(6) brightness(1)}75%{transform:scale(.97) rotate(1.5deg)}85%{transform:scale(1.06);filter:sepia(1) saturate(6) brightness(1)}}
+.top p{margin:10px auto;max-width:34ch;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.akwaba{display:inline-block;font-family:var(--titre);font-size:1.5rem!important;background:var(--jaune);color:#000;padding:2px 16px;border:3px solid #000;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--accent);letter-spacing:.1em!important}
+.onglets{position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:4px;background:#000;border-bottom:3px solid var(--accent);padding:6px}
+.onglets a{color:#fff;text-decoration:none;font-family:var(--titre);text-transform:uppercase;letter-spacing:.06em;padding:8px 16px}
+.onglets a:hover,.onglets a:focus-visible{background:var(--accent);color:#000}
+.band{position:relative;height:44px;overflow:hidden;background:#000;border-block:3px solid var(--accent)}
+.band::before{content:"LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • LOLSWAGG • URBAN STREETWEAR • PORTEZ VOS COULEURS • ";position:absolute;left:0;top:0;white-space:nowrap;line-height:44px;font-family:var(--titre);font-size:1.15rem;letter-spacing:.12em;color:var(--accent);animation:defile 40s linear infinite}
+@keyframes defile{to{transform:translateX(-50%)}}
+section{max-width:1040px;margin:auto;padding:44px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px}
+figure{margin:0;display:flex;flex-direction:column;background:var(--carte);border:3px solid var(--bord);box-shadow:6px 6px 0 var(--accent);transition:transform .15s,box-shadow .15s}
+figure:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--accent)}
+figure img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#000;border-bottom:3px solid var(--bord)}
+figcaption{padding:12px}figcaption h3{min-height:2.2em}figcaption p{margin:8px 0 12px}
+.prix{display:inline-block;font-family:var(--titre);font-size:1.3rem;background:var(--jaune);color:#000;padding:2px 10px;transform:rotate(-2deg);letter-spacing:.03em}
+.btn{display:block;width:100%;text-align:center;border:3px solid #000;border-radius:0;padding:12px 18px;font:400 1.05rem var(--titre);text-transform:uppercase;letter-spacing:.07em;text-decoration:none;cursor:pointer;background:#fff;color:#000;box-shadow:4px 4px 0 var(--accent);transition:transform .1s,box-shadow .1s,background .1s}
+.btn:hover{background:var(--jaune)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--accent)}
+.btn:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.pop{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,80%,100%{transform:none}90%{transform:scale(1.05)}}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pay div{background:var(--carte);padding:18px;border:3px solid var(--bord);box-shadow:6px 6px 0 var(--accent)}
+.pay p{margin:8px 0 14px}
+.btn.pay-w{background:#1DC8FF;color:#032a38}.btn.pay-o{background:#FF7900;color:#fff}.btn.pay-m{background:#FFD100;color:#1a1a1a}.btn.pay-f{background:#0B6FC2;color:#fff}
+.btn.pay-w:hover,.btn.pay-o:hover,.btn.pay-m:hover,.btn.pay-f:hover{filter:brightness(1.12);background:revert-layer}
+.contacts .btn{margin-top:10px}.contacts .bt2{background:transparent;border-color:var(--bord);color:var(--texte);box-shadow:none}
+.contacts .bt2:hover{background:var(--accent);color:#000}
+.contacts p a{color:var(--texte);font-family:var(--titre);font-size:1.5rem;letter-spacing:.03em}
+footer{background:#000;color:#fff;text-align:center;padding:36px 20px 100px;border-top:4px solid var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:700}footer a{color:var(--accent)}
+section:last-of-type{padding-bottom:100px}
+#cart{position:fixed;right:14px;bottom:14px;width:auto;z-index:2;background:var(--accent);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000}
+dialog{width:min(92vw,420px);background:var(--carte);color:var(--texte);border:3px solid var(--accent);box-shadow:8px 8px 0 var(--accent);padding:20px}
+dialog[open]{animation:o .25s ease-out}@keyframes o{from{transform:scale(.7);opacity:0}}
+dialog::backdrop{background:#000c}
+dialog select{width:100%;padding:12px;margin:6px 0 14px;font:inherit;border:3px solid var(--bord);border-radius:0;background:var(--fond);color:var(--texte)}
+dialog .btn{margin-top:10px;box-sizing:border-box;text-decoration:none}
+dialog h2{display:block;background:none;color:var(--texte);padding:0;transform:none;font-size:1.6rem;margin-bottom:14px}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;padding-bottom:10px;border-bottom:2px dashed var(--bord)}
+.ligne button{font:400 .9rem var(--titre);text-transform:uppercase;background:transparent;color:var(--texte);border:2px solid var(--bord);padding:6px 10px;cursor:pointer}
+.paylogo{display:block;width:84px;height:84px;margin:0 auto 12px;border-radius:14px}
+@media(prefers-reduced-motion:reduce){.pop,.top .logo,dialog[open],.band::before{animation:none}html{scroll-behavior:auto}figure,.btn{transition:none}}

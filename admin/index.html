@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LOLSWAGG – Administration du stock</title>
+<link rel="stylesheet" href="admin.css">
+</head><body>
+
+<section id="vue-login" class="centre" hidden>
+  <div class="carte-login">
+    <img class="logo" src="../images/logo/logo-lolswagg.png" alt="Lol Swagg">
+    <h1>Administration</h1>
+    <p class="doux">Gestion du stock de la boutique</p>
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" type="password" autocomplete="current-password" autofocus>
+    <p id="login-msg" class="msg" role="alert"></p>
+    <button id="btn-login" class="btn" type="button">Se connecter</button>
+  </div>
+</section>
+
+<div id="vue-app" hidden>
+  <header class="haut">
+    <strong class="marque">LOLSWAGG <span>Stock</span></strong>
+    <div class="haut-actions">
+      <a class="lien" href="../" target="_blank" rel="noopener">Voir la boutique</a>
+      <button id="btn-logout" class="btn petit lien-btn" type="button">Déconnexion</button>
+    </div>
+  </header>
+
+  <nav class="onglets" aria-label="Sections">
+    <button class="onglet" data-onglet="stock" aria-selected="true" type="button">Stock</button>
+    <button class="onglet" data-onglet="historique" aria-selected="false" type="button">Historique</button>
+  </nav>
+
+  <main>
+    <section id="onglet-stock">
+      <div class="stats" id="stats"></div>
+      <div class="barre">
+        <input id="recherche" type="search" placeholder="Rechercher un modèle" aria-label="Rechercher un modèle">
+        <label class="seuil">Alerte à <input id="seuil" type="number" min="0" max="99" inputmode="numeric" aria-label="Seuil d’alerte de stock bas"> pièces</label>
+        <button id="exp-stock" class="btn petit sec" type="button">Exporter le stock (CSV)</button>
+      </div>
+      <p class="aide">Touchez le nombre pour ajouter, retirer ou définir une quantité. « − » et « + » retirent ou ajoutent une pièce. Une taille « — » n’est pas suivie : la boutique la vend sans limite jusqu’à ce que vous définissiez son stock.</p>
+      <div id="liste"></div>
+    </section>
+
+    <section id="onglet-historique" hidden>
+      <div class="barre">
+        <select id="filtre-produit" aria-label="Filtrer par modèle"></select>
+        <button id="exp-histo" class="btn petit sec" type="button">Exporter l’historique (CSV)</button>
+      </div>
+      <div id="histo"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-titre"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body></html>
