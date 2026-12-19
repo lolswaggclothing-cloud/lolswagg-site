@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* Direction éditoriale originale LOLSWAGG : boutique mode, images au premier plan.
+   Les interactions du panier et les ancres de la page restent pilotées par app.js. */
+:root {
+  --fond: #fffdfa;
+  --carte: #ffffff;
+  --texte: #211d1b;
+  --doux: #746c65;
+  --ligne: #e8e2dc;
+  --btn: #211d1b;
+  --btn-tx: #fffdfa;
+  --accent: #bf713b;
+  --photo: #f3f0ec;
+  --titre: "Cormorant Garamond", Georgia, serif;
+  color-scheme: light;
+}
+
+body { background: var(--fond); color: var(--texte); font-family: "DM Sans", Arial, sans-serif; font-size: 16px; }
+h1, h2 { font-family: var(--titre); text-transform: none; font-weight: 500; letter-spacing: -.035em; line-height: .95; }
+h3 { font-family: "DM Sans", Arial, sans-serif; font-weight: 500; }
+.annonce { min-height: 35px; display: flex; justify-content: center; align-items: center; padding: 6px 14px; background: #211d1b; color: #fffdfa; text-align: center; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
+.bar { min-height: 78px; padding: 12px clamp(18px, 5vw, 72px); background: #fffdfa; border-bottom: 1px solid var(--ligne); }
+.logo { height: 45px; filter: none; mix-blend-mode: multiply; }
+.onglets { gap: clamp(4px, 2vw, 26px); }
+.onglets a { padding: 10px 8px; border-radius: 0; color: var(--texte); font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.onglets a:hover, .onglets a[aria-current] { background: transparent; color: var(--accent); }
+.cartbtn { height: 42px; border-radius: 0; background: transparent; color: var(--texte); padding: 0 3px 0 12px; font-size: 13px; }
+.cartbtn .ic { background: transparent; color: var(--texte); }
+.cartbtn b { top: -4px; right: -5px; background: var(--accent); }
+.band { height: 38px; overflow: hidden; background: #211d1b; }
+.band::before { content: "LOLSWAGG  ·  NOUVELLE COLLECTION  ·  PORTEZ VOS COULEURS  ·  LOLSWAGG  ·  NOUVELLE COLLECTION  ·  PORTEZ VOS COULEURS  ·  LOLSWAGG  ·  NOUVELLE COLLECTION  ·  PORTEZ VOS COULEURS  ·  "; display: block; width: max-content; color: #fffdfa; font-size: 10px; font-weight: 600; line-height: 38px; letter-spacing: .2em; white-space: nowrap; animation: editorial-marquee 42s linear infinite; }
+@keyframes editorial-marquee { to { transform: translateX(-33.333%); } }
+.hero { max-width: none; min-height: 570px; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: clamp(24px, 6vw, 90px); align-items: center; padding: clamp(45px, 7vw, 100px) clamp(22px, 7vw, 100px); background: #f5f1ec; }
+.herotxt { max-width: 510px; }
+.akwaba { margin-bottom: 22px; color: var(--accent); font-size: 11px; letter-spacing: .2em; }
+.akwaba::before { width: 26px; height: 2px; background: var(--accent); }
+h1 { max-width: 8ch; font-size: clamp(3.6rem, 7.2vw, 6.5rem); }
+.sous { max-width: 38ch; margin: 22px 0 28px; color: var(--doux); font-size: 15px; line-height: 1.8; }
+.hero .btn { min-width: 210px; width: auto; }
+.duo { gap: 12px; align-items: center; }
+.duo img { aspect-ratio: 4 / 5; border-radius: 0; object-fit: cover; background: #eae5df; }
+.duo img:first-child { margin-top: 0; }
+.duo img:nth-child(2) { margin-top: 50px; }
+section { max-width: 1360px; padding: clamp(48px, 7vw, 92px) clamp(20px, 4vw, 56px); }
+.titre { margin-bottom: 34px; font-size: clamp(2.7rem, 5vw, 4rem); }
+.titre::after { width: 40px; height: 1px; margin-top: 15px; background: var(--accent); }
+#collection { max-width: none; }
+#collection .grid { max-width: 1360px; margin: auto; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 34px 22px; }
+.carte { border: 0; border-radius: 0; background: transparent; }
+.carte:hover { transform: translateY(-3px); box-shadow: none; }
+.carte::after { display: none; }
+.photo { background: #f4f2ef; }
+.photo img { aspect-ratio: 4 / 5; object-fit: contain; mix-blend-mode: multiply; }
+.carte figcaption { gap: 8px; padding: 14px 2px 4px; }
+.carte h3 { min-height: 2.5em; font-size: 13px; line-height: 1.5; }
+.prix { color: var(--accent); font-size: 13px; font-weight: 700; }
+.carte .btn, .btn { min-height: 44px; border: 1px solid var(--texte); border-radius: 0; background: var(--texte); color: #fffdfa; font-family: "DM Sans", Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.btn:hover { border-color: var(--accent); background: var(--accent); color: white; box-shadow: none; }
+#paiement, #contacts { max-width: none; background: #f5f1ec; }
+#paiement > p { max-width: 58ch; color: var(--doux); line-height: 1.8; }
+.pay { max-width: 1250px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.pay div { border: 1px solid var(--ligne); border-radius: 0; background: #fffdfa; box-shadow: none; }
+.pay h3 { margin-bottom: 6px; font-size: 15px; }
+.pay p { color: var(--doux); font-size: 13px; }
+.contacts p a { color: var(--texte); font-size: 18px; }
+footer { background: #211d1b; color: #fffdfa; padding: 34px 20px; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+dialog { border-radius: 0; }
+
+@media (max-width: 760px) {
+  .annonce { font-size: 9px; letter-spacing: .06em; }
+  .bar { min-height: 64px; }
+  .logo { height: 36px; }
+  .onglets { grid-column: 1 / -1; justify-content: center; gap: 2px; }
+  .onglets a { padding: 8px 10px; font-size: 10px; }
+  .hero { min-height: auto; grid-template-columns: 1fr; padding: 44px 20px 50px; }
+  .herotxt { max-width: 600px; }
+  h1 { max-width: 10ch; font-size: clamp(3.5rem, 15vw, 5rem); }
+  .sous { font-size: 14px; }
+  .duo { max-width: 570px; width: 100%; margin: 0 auto; }
+  .duo img { aspect-ratio: 4 / 5; }
+  .duo img:nth-child(2) { margin-top: 28px; }
+  #collection .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .carte figcaption { padding-top: 10px; }
+  .carte h3 { font-size: 11px; }
+  .carte .btn { padding-inline: 8px; font-size: 9px; letter-spacing: .04em; }
+}
+@media (prefers-reduced-motion: reduce) { .band::before { animation: none; } }
+
