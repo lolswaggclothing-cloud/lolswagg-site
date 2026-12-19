@@ -16,12 +16,16 @@
   color-scheme: light;
 }
 
-body { background: var(--fond); color: var(--texte); font-family: "DM Sans", Arial, sans-serif; font-size: 16px; }
+body { isolation: isolate; background-color: var(--fond); color: var(--texte); font-family: "DM Sans", Arial, sans-serif; font-size: 16px; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("../images/fonds/motif.jpg") repeat; background-size: 310px 310px; opacity: .075; }
 h1, h2 { font-family: var(--titre); text-transform: none; font-weight: 500; letter-spacing: -.035em; line-height: .95; }
 h3 { font-family: "DM Sans", Arial, sans-serif; font-weight: 500; }
 .annonce { min-height: 35px; display: flex; justify-content: center; align-items: center; padding: 6px 14px; background: #211d1b; color: #fffdfa; text-align: center; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
 .bar { min-height: 78px; padding: 12px clamp(18px, 5vw, 72px); background: #fffdfa; border-bottom: 1px solid var(--ligne); }
+.marque { display: flex; align-items: center; gap: 10px; width: max-content; text-decoration: none; }
 .logo { height: 45px; filter: none; mix-blend-mode: multiply; }
+.wordmark { color: #211d1b; font-family: "Cormorant Garamond", Georgia, serif; font-size: 29px; font-weight: 700; letter-spacing: -.055em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.wordmark::after { content: ""; display: block; width: 36px; height: 2px; margin: 4px auto 0; background: var(--accent); }
 .onglets { gap: clamp(4px, 2vw, 26px); }
 .onglets a { padding: 10px 8px; border-radius: 0; color: var(--texte); font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
 .onglets a:hover, .onglets a[aria-current] { background: transparent; color: var(--accent); }
@@ -71,6 +75,7 @@ dialog { border-radius: 0; }
   .annonce { font-size: 9px; letter-spacing: .06em; }
   .bar { min-height: 64px; }
   .logo { height: 36px; }
+  .wordmark { font-size: 24px; }
   .onglets { grid-column: 1 / -1; justify-content: center; gap: 2px; }
   .onglets a { padding: 8px 10px; font-size: 10px; }
   .hero { min-height: auto; grid-template-columns: 1fr; padding: 44px 20px 50px; }
